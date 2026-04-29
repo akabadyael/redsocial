@@ -1,0 +1,358 @@
+/* =========================================
+   1. VARIABLES Y CONFIGURACIÓN BASE
+   ========================================= */
+   :root {
+    /* Paleta de colores moderna (Indigo & Slate) */
+    --color-primary: #000000;       /* Morado azulado vibrante */
+    --color-primary-dark: #000000;  /* Versión más oscura para hover */
+    --color-bg: #f1f5f9;            /* Fondo gris muy suave */
+    --color-card: #ffffff;          /* Blanco puro para tarjetas */
+    --color-text-main: #000000;     /* Texto oscuro para lectura */
+    --color-text-muted: #64748b;    /* Texto gris para detalles */
+    --color-border: #e2e8f0;        /* Bordes sutiles */
+    
+    /* Efectos */
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius-card: 16px;            /* Bordes redondeados modernos */
+    --radius-btn: 8px;
+}
+
+/* Reset básico para asegurar que todo cuadre */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; /* Fuentes nativas limpias */
+    color: var(--color-text-main);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Contenedor principal centrado */
+main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Títulos */
+h1, h2, h3 {
+    margin-top: 0;
+    color: var(--color-text-main);
+}
+
+h2 {
+    border-left: 5px solid var(--color-primary);
+    padding-left: 1rem;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Imágenes responsivas */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =========================================
+   2. HEADER Y NAVEGACIÓN
+   ========================================= */
+header {
+    background-color: var(--color-card);
+    padding: 0.8rem 5%;
+    display: flex; /* Usamos Flexbox para alinear logo y menú */
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    position: sticky; /* El menú se queda fijo al bajar */
+    top: 0;
+    z-index: 100;
+}
+
+.logo img {
+    height: 45px; /* Ajuste de tamaño del logo */
+    width: auto;
+    border-radius: 8px;
+}
+
+/* Menú de navegación */
+.menu {
+    display: flex;
+    gap: 10px; /* Espacio entre botones */
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border-radius: 20px; /* Botones tipo píldora */
+    transition: all 0.3s ease;
+}
+
+.menu a:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* =========================================
+   3. PERFIL DE USUARIO
+   ========================================= */
+#perfil {
+    background-color: var(--color-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: 3rem 2rem;
+    text-align: center; /* Centramos todo el contenido */
+    margin-bottom: 3rem;
+    border: 1px solid var(--color-border);
+    
+    /* Truco para centrar y ordenar elementos verticalmente */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#perfil img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%; /* Foto circular perfecta */
+    object-fit: cover;  /* Evita que la foto se deforme */
+    border: 5px solid var(--color-bg); /* Borde estético */
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 1rem;
+}
+
+#perfil h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+#perfil p {
+    margin: 0.2rem 0;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+}
+
+/* =========================================
+   4. SECCIÓN AMIGOS (GRID SYSTEM)
+   ========================================= */
+#amigos {
+    /* Grid mágico: crea columnas automáticas según el espacio */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Esto asegura que el título ocupe todo el ancho del grid */
+#amigos h2 {
+    grid-column: 1 / -1;
+}
+
+.amigo {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Flex para alinear contenido verticalmente */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.amigo:hover {
+    transform: translateY(-5px); /* Efecto de elevación */
+    box-shadow: var(--shadow-hover);
+}
+
+.amigo img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    background-color: var(--color-bg);
+}
+
+.amigo h3 {
+    margin: 0.5rem 0;
+    font-size: 1.2rem;
+}
+
+.amigo p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+    /* Limitamos el texto a 3 líneas para que se vean parejas las tarjetas */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* =========================================
+   5. GALERÍA DE FOTOS (GRID)
+   ========================================= */
+#fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+#fotos h2 {
+    grid-column: 1 / -1;
+}
+
+.foto img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Fuerza a que sean cuadradas (Instagram style) */
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    transition: filter 0.3s ease;
+    cursor: pointer;
+}
+
+.foto img:hover {
+    filter: brightness(0.8); /* Oscurece un poco al pasar el mouse */
+}
+
+/* =========================================
+   6. FORMULARIOS (LOGIN, REGISTRO)
+   ========================================= */
+form {
+    background-color: var(--color-card);
+    padding: 2.5rem;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    max-width: 500px;
+    margin: 0 auto; /* Centrado horizontal */
+    border: 1px solid var(--color-border);
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+legend {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 10px;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    margin-top: 1rem;
+}
+
+/* Estilos bonitos para todos los inputs */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-btn);
+    background-color: #f8fafc;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Checkboxes alineados */
+input[type="checkbox"] {
+    margin-right: 8px;
+    transform: scale(1.2);
+}
+
+/* =========================================
+   7. BOTONES
+   ========================================= */
+.boton, 
+input[type="submit"] {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius-btn);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s;
+    width: 100%; /* Botones anchos en móviles/formularios */
+    margin-top: 1rem;
+}
+
+/* Ajuste específico para el botón dentro de las tarjetas de amigos */
+.amigo .boton {
+    width: auto; /* Que no ocupe todo el ancho si no quiere */
+    padding: 8px 20px;
+    font-size: 0.9rem;
+}
+
+.boton:hover, 
+input[type="submit"]:hover {
+    background-color: var(--color-primary-dark);
+}
+
+input[type="reset"] {
+    background-color: transparent;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    padding: 10px 20px;
+    border-radius: var(--radius-btn);
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+}
+
+input[type="reset"]:hover {
+    background-color: #e2e8f0;
+}
+
+/* =========================================
+   8. FOOTER
+   ========================================= */
+footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-top: auto; /* Empuja el footer al final si hay poco contenido */
+}
